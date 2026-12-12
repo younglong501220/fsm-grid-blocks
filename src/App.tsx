@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { TetrisGame } from './engine/tetrisModel';
-import { FSMTransitionLog, GameStats, PlayerAction, States, TetrisStateType } from './types';
+import { BlockGame } from './engine/blockModel';
+import { FSMTransitionLog, GameStats, PlayerAction, States, BlockStateType } from './types';
 import { GameCanvas } from './components/GameCanvas';
 import { NextPiecePreview } from './components/NextPiecePreview';
 import { FSMDiagram } from './components/FSMDiagram';
@@ -11,7 +11,7 @@ import { sounds } from './engine/audio';
 import { Volume2, VolumeX, Eye, EyeOff, RotateCcw, BookOpen, Pause, Play, Trophy, Flame } from 'lucide-react';
 
 export default function App() {
-  const [currentState, setCurrentState] = useState<TetrisStateType>(States.SPAWN);
+  const [currentState, setCurrentState] = useState<BlockStateType>(States.SPAWN);
   const [stats, setStats] = useState<GameStats>({
     score: 0,
     lines: 0,
@@ -27,11 +27,11 @@ export default function App() {
   const [showGhost, setShowGhost] = useState<boolean>(true);
   const [isArchModalOpen, setIsArchModalOpen] = useState<boolean>(false);
 
-  const gameRef = useRef<TetrisGame | null>(null);
+  const gameRef = useRef<BlockGame | null>(null);
 
   // 初始化遊戲核心
   useEffect(() => {
-    const game = new TetrisGame({
+    const game = new BlockGame({
       onStateChange: (state) => {
         setCurrentState(state);
       },
@@ -136,7 +136,7 @@ export default function App() {
   };
 
   // 狀態徽章顏色映射
-  const stateBadgeStyles: Record<TetrisStateType, { bg: string; text: string; ring: string }> = {
+  const stateBadgeStyles: Record<BlockStateType, { bg: string; text: string; ring: string }> = {
     SPAWN: { bg: 'bg-cyan-900/60 text-cyan-300', ring: 'ring-1 ring-cyan-500/50', text: 'text-cyan-400' },
     FALLING: { bg: 'bg-blue-900/60 text-blue-300', ring: 'ring-1 ring-blue-500/50', text: 'text-blue-400' },
     LOCKING: { bg: 'bg-amber-900/60 text-amber-300', ring: 'ring-1 ring-amber-500/50', text: 'text-amber-400' },
@@ -156,7 +156,7 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-bold text-white tracking-tight">
-                  FSM Grid Tetris
+                  FSM Grid Blocks
                 </h1>
                 <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
                   純有限狀態機 + 網格模型

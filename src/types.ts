@@ -1,4 +1,4 @@
-export type TetrisStateType = 'SPAWN' | 'FALLING' | 'LOCKING' | 'LINE_CLEAR' | 'GAME_OVER';
+export type BlockStateType = 'SPAWN' | 'FALLING' | 'LOCKING' | 'LINE_CLEAR' | 'GAME_OVER';
 
 export enum States {
   SPAWN = 'SPAWN',
@@ -20,8 +20,8 @@ export interface PieceData {
 export interface FSMTransitionLog {
   id: string;
   timestamp: number;
-  from: TetrisStateType;
-  to: TetrisStateType;
+  from: BlockStateType;
+  to: BlockStateType;
   reason: string;
 }
 

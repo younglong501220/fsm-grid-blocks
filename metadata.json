@@ -1,6 +1,6 @@
 {
-  "name": "FSM Grid Tetris",
-  "description": "基於純有限狀態機（FSM）與網格模型（Grid Model）核心架構設計的經典俄羅斯方塊遊戲。",
+  "name": "FSM Grid Blocks",
+  "description": "基於純有限狀態機（FSM）與網格模型（Grid Model）核心架構設計的原創落塊消行遊戲（11×22 盤面）。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,19 +1,19 @@
-import { FSMTransitionLog, GameStats, PieceData, PieceShape, PlayerAction, States, TetrisStateType } from '../types';
+import { FSMTransitionLog, GameStats, PieceData, PieceShape, PlayerAction, States, BlockStateType } from '../types';
 import { sounds } from './audio';
 
-export const COLS = 10;
-export const ROWS = 20;
-export const BLOCK_SIZE = 30;
+export const COLS = 11;
+export const ROWS = 22;
+export const BLOCK_SIZE = 28;
 
 export const COLORS: (string | null)[] = [
   null,
-  '#00f0f0', // 1: I (青)
-  '#0055f0', // 2: J (藍)
-  '#f0a000', // 3: L (橘)
-  '#f0f000', // 4: O (黃)
-  '#00f000', // 5: S (綠)
-  '#a000f0', // 6: T (紫)
-  '#f02020'  // 7: Z (紅)
+  '#ff8fab', // 1: 長條 (珊瑚粉)
+  '#4d908e', // 2: 鉤形 (青綠)
+  '#f9c74f', // 3: 反鉤 (芥末黃)
+  '#90be6d', // 4: 方塊 (鼠尾草綠)
+  '#f3722c', // 5: 斜階 (橙)
+  '#577590', // 6: 凸形 (石板藍)
+  '#c77dff'  // 7: 反斜階 (薰衣草紫)
 ];
 
 export const SHAPES: Record<number, PieceShape> = {
@@ -138,15 +138,15 @@ export class Piece implements PieceData {
   }
 }
 
-export interface TetrisCallbacks {
-  onStateChange?: (state: TetrisStateType) => void;
+export interface BlockCallbacks {
+  onStateChange?: (state: BlockStateType) => void;
   onStatsChange?: (stats: GameStats) => void;
   onLog?: (log: FSMTransitionLog) => void;
   onNextPieceChange?: (nextType: number) => void;
   onLineClearAnim?: (rows: number[]) => void;
 }
 
-export class TetrisGame {
+export class BlockGame {
   public grid: GridModel;
   public currentPiece: Piece | null = null;
   public nextPieceType: number;
@@ -160,14 +160,14 @@ export class TetrisGame {
   public isPaused: boolean = false;
 
   // 狀態機設定
-  public state: TetrisStateType = States.SPAWN;
-  public callbacks: TetrisCallbacks;
+  public state: BlockStateType = States.SPAWN;
+  public callbacks: BlockCallbacks;
 
   // 動畫或暫緩鎖定用
   private clearAnimTimer: number = 0;
   private clearingRows: number[] = [];
 
-  constructor(callbacks: TetrisCallbacks = {}) {
+  constructor(callbacks: BlockCallbacks = {}) {
     this.callbacks = callbacks;
     this.grid = new GridModel(COLS, ROWS);
     this.nextPieceType = this.randomPieceType();
@@ -175,7 +175,7 @@ export class TetrisGame {
     // 載入最高分
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('fsm_tetris_highscore');
+        const saved = (localStorage.getItem('fsm_blocks_highscore') ?? localStorage.getItem('fsm_tetris_highscore'));
         if (saved) {
           this.highScore = parseInt(saved, 10) || 0;
         }
@@ -192,7 +192,7 @@ export class TetrisGame {
   }
 
   // 狀態切換入口
-  transition(newState: TetrisStateType, reason = '') {
+  transition(newState: BlockStateType, reason = '') {
     const oldState = this.state;
     this.state = newState;
 
@@ -214,7 +214,7 @@ export class TetrisGame {
   }
 
   // 進入狀態時的單次動作 (OnEnter)
-  stateEnter(state: TetrisStateType, reason = '') {
+  stateEnter(state: BlockStateType, reason = '') {
     switch (state) {
       case States.SPAWN: {
         const spawnType = this.nextPieceType;
@@ -277,7 +277,7 @@ export class TetrisGame {
         if (this.score > this.highScore) {
           this.highScore = this.score;
           try {
-            localStorage.setItem('fsm_tetris_highscore', this.score.toString());
+            localStorage.setItem('fsm_blocks_highscore', this.score.toString());
           } catch {
             // ignore
           }
@@ -306,7 +306,7 @@ export class TetrisGame {
       if (this.score > this.highScore) {
         this.highScore = this.score;
         try {
-          localStorage.setItem('fsm_tetris_highscore', this.score.toString());
+          localStorage.setItem('fsm_blocks_highscore', this.score.toString());
         } catch {
           // ignore
         }

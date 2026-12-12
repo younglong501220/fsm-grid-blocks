@@ -16,7 +16,7 @@ export const ArchitectureInfoModal: React.FC<Props> = ({ isOpen, onClose }) => {
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <title>FSM Grid Tetris</title>
+  <title>FSM Grid Blocks</title>
   <style>
     body { background: #1e1e24; color: #fff; font-family: 'Consolas', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; gap: 20px; }
     canvas { border: 3px solid #444; background: #111; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
@@ -84,7 +84,7 @@ export const ArchitectureInfoModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <span>一、 網格資料層 (Grid Model & Discrete Logic)</span>
             </div>
             <ul className="list-disc list-inside space-y-1.5 text-gray-300 text-xs leading-relaxed">
-              <li>標準 <code>10 (寬) x 20 (高)</code> 二維矩陣陣列。<code>0</code> 代表空，<code>1 ~ 7</code> 代表各色 Tetrominoes。</li>
+              <li><code>11 (寬) x 22 (高)</code> 二維矩陣陣列。<code>0</code> 代表空，<code>1 ~ 7</code> 代表各色 Tetrominoes。</li>
               <li>純離散整數座標 <code>(x, y)</code> 檢測，絕不依賴連續物理引擎或浮點數運算。</li>
               <li><code>isColliding(piece, offsetX, offsetY)</code> 純網格邊界與佔位比對，完全避免穿牆或卡格錯誤。</li>
             </ul>

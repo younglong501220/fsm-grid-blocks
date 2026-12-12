@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { BLOCK_SIZE, COLORS, COLS, ROWS, TetrisGame } from '../engine/tetrisModel';
-import { States, TetrisStateType } from '../types';
+import { BLOCK_SIZE, COLORS, COLS, ROWS, BlockGame } from '../engine/blockModel';
+import { States, BlockStateType } from '../types';
 
 interface Props {
-  game: TetrisGame;
-  currentState: TetrisStateType;
+  game: BlockGame;
+  currentState: BlockStateType;
   clearingRows: number[];
   isPaused: boolean;
   showGhost: boolean;
@@ -158,25 +158,25 @@ export const GameCanvas: React.FC<Props> = ({
     const px = x * BLOCK_SIZE;
     const py = y * BLOCK_SIZE;
 
+    if (isFlash) {
+      ctx.fillStyle = color;
+      ctx.fillRect(px, py, BLOCK_SIZE, BLOCK_SIZE);
+      return;
+    }
+
+    // 圓角磁磚 + 中央圓點（原創造型）
     ctx.fillStyle = color;
-    ctx.fillRect(px, py, BLOCK_SIZE, BLOCK_SIZE);
-
-    if (isFlash) return;
-
-    // 頂部與左側反光
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.fillRect(px, py, BLOCK_SIZE, 3);
-    ctx.fillRect(px, py, 3, BLOCK_SIZE);
-
-    // 底部與右側暗面
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-    ctx.fillRect(px, py + BLOCK_SIZE - 3, BLOCK_SIZE, 3);
-    ctx.fillRect(px + BLOCK_SIZE - 3, py, 3, BLOCK_SIZE);
-
-    // 邊框
-    ctx.strokeStyle = isGhostGrid ? '#222' : 'rgba(0, 0, 0, 0.4)';
+    ctx.beginPath();
+    ctx.roundRect(px + 1.5, py + 1.5, BLOCK_SIZE - 3, BLOCK_SIZE - 3, 6);
+    ctx.fill();
+    ctx.strokeStyle = isGhostGrid ? '#222' : 'rgba(0, 0, 0, 0.35)';
     ctx.lineWidth = 1;
-    ctx.strokeRect(px, py, BLOCK_SIZE, BLOCK_SIZE);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.beginPath();
+    ctx.arc(px + BLOCK_SIZE / 2, py + BLOCK_SIZE / 2, BLOCK_SIZE * 0.16, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   // 繪製影子預測落點方塊 (Ghost Block)

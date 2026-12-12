@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { FSMTransitionLog, TetrisStateType } from '../types';
+import { FSMTransitionLog, BlockStateType } from '../types';
 import { Terminal, ShieldCheck, ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
 
 interface Props {
   logs: FSMTransitionLog[];
-  currentState: TetrisStateType;
+  currentState: BlockStateType;
   onClearLogs?: () => void;
 }
 
 export const FSMInspector: React.FC<Props> = ({ logs, currentState, onClearLogs }) => {
   const [collapsed, setCollapsed] = useState(false);
 
-  const stateColors: Record<TetrisStateType, string> = {
+  const stateColors: Record<BlockStateType, string> = {
     SPAWN: 'text-cyan-400 bg-cyan-950/70 border-cyan-700/60',
     FALLING: 'text-blue-400 bg-blue-950/70 border-blue-700/60',
     LOCKING: 'text-amber-400 bg-amber-950/70 border-amber-700/60',

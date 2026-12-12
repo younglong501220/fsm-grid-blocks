@@ -1,9 +1,9 @@
 import React from 'react';
-import { TetrisStateType } from '../types';
+import { BlockStateType } from '../types';
 import { ArrowDown, ArrowRight, RotateCw, Skull, Sparkles, CheckCircle2, Lock } from 'lucide-react';
 
 interface Props {
-  currentState: TetrisStateType;
+  currentState: BlockStateType;
 }
 
 export const FSMDiagram: React.FC<Props> = ({ currentState }) => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { COLORS, SHAPES } from '../engine/tetrisModel';
+import { COLORS, SHAPES } from '../engine/blockModel';
 
 interface Props {
   pieceType: number;
